@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
 import { parseArgs } from 'node:util'
-import { pathToFileURL } from 'node:url'
+import { realpathSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 import { DEFAULT_SCAN_ROOTS, subsetUnifont } from './index.js'
 
@@ -52,7 +53,7 @@ async function main() {
 
 const isMain =
   process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
 
 if (isMain) {
   main().catch(error => {

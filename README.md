@@ -9,7 +9,7 @@ and always preserves ASCII, Latin-1 and common punctuation.
 Install the pinned private Git dependency:
 
 ```bash
-npm install 'github:seatidemc/unifont-subset#v0.1.0'
+npm install 'github:seatidemc/unifont-subset#v0.1.1'
 ```
 
 ## CLI

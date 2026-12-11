@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises'
+import { spawnSync } from 'node:child_process'
+import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
+import { fileURLToPath } from 'node:url'
 
 import { DEFAULT_SCAN_ROOTS, collectSiteText } from '../src/index.js'
 import { parseCliOptions } from '../src/cli.js'
@@ -53,4 +55,20 @@ test('parseCliOptions supports repeated scan roots', () => {
       scanRoots: ['app', 'index.html'],
     },
   )
+})
+
+test('CLI executes when invoked through an npm bin symlink', async t => {
+  const temporaryDirectory = await mkdtemp(join(tmpdir(), 'unifont-bin-'))
+  t.after(() => rm(temporaryDirectory, { recursive: true, force: true }))
+
+  const cliPath = fileURLToPath(new URL('../src/cli.js', import.meta.url))
+  const symlinkPath = join(temporaryDirectory, 'unifont-subset')
+  await symlink(cliPath, symlinkPath)
+
+  const result = spawnSync(process.execPath, [symlinkPath, '--help'], {
+    encoding: 'utf8',
+  })
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /^Usage: unifont-subset/m)
 })

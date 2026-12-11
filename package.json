@@ -1,0 +1,38 @@
+{
+  "name": "@seatidemc/unifont-subset",
+  "version": "0.1.0",
+  "description": "Build Minecraft SC font subsets from the characters used by a website",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "unifont-subset": "./src/cli.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "subset-font": "^2.10.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seatidemc/unifont-subset.git"
+  },
+  "keywords": [
+    "font",
+    "subset",
+    "minecraft",
+    "unifont",
+    "woff2"
+  ]
+}

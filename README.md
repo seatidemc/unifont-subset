@@ -1,8 +1,8 @@
 # @seatidemc/unifont-subset
 
-Private shared tooling for building the `Minecraft SC` WOFF2 subset used by
-SEATiDE websites. It scans repository text, keeps the CJK characters it finds,
-and always preserves ASCII, Latin-1 and common punctuation.
+Shared tooling for building the `Minecraft SC` WOFF2 subset used by SEATiDE
+websites. It scans repository text, keeps the CJK characters it finds, and
+always preserves ASCII, Latin-1 and common punctuation.
 
 ## Install
 
